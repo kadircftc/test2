@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Content Security Policy - gerekli dış fontlara izin ver -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss: https://fonts.gstatic.com https://www.gstatic.com;">
+
+  <!-- Yerel font preload (Roboto variable TTF ve Material Icons) -->
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Roboto-VariableFont_wdth,wght.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/otf" href="MaterialIcons-Regular.otf" crossorigin>
+
+  <style>
+    /* Roboto variable ve Material Icons */
+    @font-face { font-family: 'Roboto'; src: url('assets/fonts/Roboto-VariableFont_wdth,wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Material Icons'; src: url('MaterialIcons-Regular.otf') format('opentype'); font-display: swap; }
+
+    /* Noto Sans Symbols için yerel fallback tanımı (CDN çağrısını engeller) */
+    @font-face { font-family: 'Noto Sans Symbols'; src: local('Segoe UI Symbol'), local('Apple Symbols'), local('Symbola'), local('DejaVu Sans'), local('Arial'); font-style: normal; font-weight: 400; font-display: swap; }
+
+    html, body { font-family: Roboto, Arial, Helvetica, sans-serif; }
+  </style>
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="admin_web_panel">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>admin_web_panel</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!-- HTML renderer'a zorla ve SW kaydını iptal et -->
+  <script>
+    self.flutterConfiguration = { renderer: 'html', resourcesBaseUrl: './', serviceWorker: { serviceWorkerVersion: null } };
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+    }
+    (function(){
+      const origFetch = window.fetch.bind(window);
+      window.fetch = function(input, init){
+        try {
+          const url = typeof input === 'string' ? input : (input && input.url);
+          if (url && (url.includes('fonts.gstatic.com') || url.includes('www.gstatic.com'))) {
+            return origFetch('assets/fonts/Roboto-VariableFont_wdth,wght.ttf', init);
+          }
+        } catch (e) {}
+        return origFetch(input, init);
+      };
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

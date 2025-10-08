@@ -1,0 +1,52 @@
+name: admin_web_panel
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.3 <4.0.0'
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  provider: ^6.1.1
+  http: ^1.1.0
+  dio: ^5.4.0
+  intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
+  data_table_2: ^2.5.0
+  shared_preferences: ^2.2.2
+  calendar_date_picker2: ^0.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^2.0.0
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logo/BanuLogo.png
+    - assets/fonts/
+
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
+          weight: 100
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
+          weight: 300
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
+          weight: 700
